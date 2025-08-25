@@ -25,7 +25,7 @@ int main(){
     float *v1;
     float *v2;
     float resultado;
-    long int N = 10;
+    long int N = 100000;
     srand(time(NULL));
 
     fp = fopen("output.bin","wb");
@@ -42,14 +42,6 @@ int main(){
 
     fwrite(v2,sizeof(float),N,fp);//escreve o vetor 2
 
-    printf("Vetor 1: \n");
-    for(int i = 0;i < N;i++){
-        printf("%f ",v1[i]);
-    }
-    printf("\nVetor 2: \n");
-    for(int i = 0;i < N;i++){  
-        printf("%f ",v2[i]);
-    }
 
     resultado = produtoInterno(v1,v2,N);
     fwrite(&resultado,sizeof(float),1,fp);
